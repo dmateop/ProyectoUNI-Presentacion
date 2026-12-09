@@ -1,0 +1,55 @@
+{
+  "registerCommerce": [
+    {
+      "id": "commerce-001",
+      "companyId": "0001",
+      "camera": "ENT",
+      "commerceName": "Comercio Sintetico Uno",
+      "commerceBankId": "0023",
+      "partner": true,
+      "partnerBankId": "0052"
+    },
+    {
+      "id": "commerce-002",
+      "companyId": "0097",
+      "camera": "GOU",
+      "commerceName": "Comercio Sintetico Dos",
+      "commerceBankId": "0002",
+      "partner": false
+    }
+  ],
+  "registerBranch": [
+    {
+      "id": "branch-001",
+      "companyId": "0002",
+      "camera": "GOU",
+      "merchantId": "00000042",
+      "branchName": "Sucursal Sintetica"
+    }
+  ],
+  "verificationCommerce": [
+    { "id": "verify-001", "companyId": "0023", "merchantId": "00000042" }
+  ],
+  "registerQR": [
+    {
+      "id": "qr-001",
+      "companyId": "0052",
+      "camera": "GOU",
+      "partyType": "COMMERCE",
+      "merchantId": "00000042",
+      "keyId": "synthetic-key-001",
+      "qrType": "STATIC",
+      "amount": "0"
+    }
+  ],
+  "queryQR": [
+    {
+      "id": "query-001",
+      "companyId": "0097",
+      "securityCode": "synthetic-security-001"
+    }
+  ],
+  "queryCommerceByMerchant": [
+    { "id": "merchant-001", "companyId": "0001", "merchantId": "00000042" }
+  ]
+}

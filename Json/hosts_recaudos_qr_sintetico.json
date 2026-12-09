@@ -1,0 +1,37 @@
+{
+    "0097": {
+        "Auth": "https://apicapi-gateway-bc-sintetico.example.com/org-gou-payments/api-spi-dale/v1/GOUAuthentication/oauth2/token",
+        "ws": "wss://apicapi-gateway-bc-sintetico.example.com/org-gou-payments/api-spi-dale/paymentsManagement/v1/payment_QRCode/connect",
+        "client_id": "5e6f708192a3b4c5d6e7f8091a2b3c45",
+        "client_secret": "SECRET_SINTETICO_DALE_0097",
+        "nit": "900000097"
+    },
+    "0023": {
+        "Auth": "https://apicapi-gateway-bc-sintetico.example.com/org-gou-payments/api-pb-spi-bocc/v1/GOUAuthentication/oauth2/token",
+        "ws": "wss://apicapi-gateway-bc-sintetico.example.com/org-gou-payments/api-pb-spi-bocc/paymentsManagement/v1/payment_QRCode/connect",
+        "client_id": "3c4d5e6f708192a3b4c5d6e7f8091a23",
+        "client_secret": "SECRET_SINTETICO_BOCC_0023",
+        "nit": "900000023"
+    },
+    "0052": {
+        "Auth": "https://apicapi-gateway-bc-sintetico.example.com/org-gou-payments/api-pb-spi-bavv/v1/GOUAuthentication/oauth2/token",
+        "ws": "wss://apicapi-gateway-bc-sintetico.example.com/org-gou-payments/api-pb-spi-bavv/paymentsManagement/v1/payment_QRCode/connect",
+        "client_id": "4d5e6f708192a3b4c5d6e7f8091a2b34",
+        "client_secret": "SECRET_SINTETICO_BAVV_0052",
+        "nit": "900000052"
+    },
+    "0002": {
+        "Auth": "https://apicapi-gateway-bc-sintetico.example.com/org-gou-payments/api-pb-spi-bpop/v1/GOUAuthentication/oauth2/token",
+        "ws": "wss://apicapi-gateway-bc-sintetico.example.com/org-gou-payments/api-pb-spi-bpop/paymentsManagement/v1/payment_QRCode/connect",
+        "client_id": "2b3c4d5e6f708192a1b2c3d4e5f60712",
+        "client_secret": "SECRET_SINTETICO_BPOP_0002",
+        "nit": "900000002"
+    },
+    "0001": {
+        "Auth": "https://apicapi-gateway-bc-sintetico.example.com/org-gou-payments/api-pb-spi-bbog/v1/GOUAuthentication/oauth2/token",
+        "ws": "wss://apicapi-gateway-bc-sintetico.example.com/org-gou-payments/api-pb-spi-bbog/paymentsManagement/v1/payment_QRCode/connect",
+        "client_id": "1a2b3c4d5e6f70819a0b1c2d3e4f5061",
+        "client_secret": "SECRET_SINTETICO_BBOG_0001",
+        "nit": "900000001"
+    }
+}

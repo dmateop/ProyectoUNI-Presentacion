@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 2,
+  "files": [
+    {
+      "path": "services/inventory.json",
+      "sha256": "88a5f26a74c627f3ecd863c7855405c4525df048740a28177736310e05a60154"
+    },
+    {
+      "path": "services/phase2.json",
+      "sha256": "73282142cb36510ef213c3a0100721abcedd6c66bf7d494aaa1e7a80adb25b67"
+    },
+    {
+      "path": "catalogs/phase2.json",
+      "sha256": "7dea4d577e816ee270bbc930e46e3310c3069798233b0406fbaa7d1ed36970d1"
+    },
+    {
+      "path": "templates/phase2.json",
+      "sha256": "c39a3ec873e7274aa76878c981b863c551f679cbd28082adfdb4e60dd675f708"
+    },
+    {
+      "path": "collections/phase2-demo.postman_collection.json",
+      "sha256": "5cd95d504519c15a0437406f600f7a10ae3fa881c7ab4def29655fd387473ffe"
+    },
+    {
+      "path": "collections/synthetic-loopback.postman_collection.json",
+      "sha256": "6ef5777d95b207276019b8197130f0cb1e724531bd3c220def9714a060f322c1"
+    },
+    {
+      "path": "profiles/flows.json",
+      "sha256": "4cd0977827d9f70e52495e23d6ab10b2d097155957057cb44f9acc0a1ae5f8cd"
+    },
+    {
+      "path": "templates/flow-workspace.json",
+      "sha256": "9c600eba39e4d254e45d02faac1cb69d5d704fd2a0e94a5d7da75de0f346c1cb"
+    },
+    {
+      "path": "assertions/manifest.json",
+      "sha256": "3ff7997ecd9bb8948a6ade65ad6d90540516b393e0dd0ab25834814bfa21b9a2"
+    },
+    {
+      "path": "profiles/regression.json",
+      "sha256": "486d25b0ebc7b67fe8ea6bc105fe6261d00e7cf87feaa9419fbd055014a429f5"
+    },
+    {
+      "path": "comparison/manifest.json",
+      "sha256": "e7b4f974f678abaf80503e2a23d55abaa235f151b7d8052e4d6393aa397c914c"
+    }
+  ]
+}

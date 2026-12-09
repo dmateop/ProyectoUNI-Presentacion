@@ -1,0 +1,13 @@
+[
+  {
+    "value": "ENT",
+    "label": "ENT",
+    "operations": ["registerCommerce", "registerBranch"]
+  },
+  {
+    "value": "GOU",
+    "label": "GOU",
+    "operations": ["registerCommerce", "registerBranch"]
+  },
+  { "value": "GOUENT", "label": "GOUENT", "operations": ["registerCommerce"] }
+]

@@ -1,0 +1,66 @@
+{
+  "info": {
+    "name": "Fase 2 - fixture sintetica revisada",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "id": "demo-registerCommerce",
+      "name": "registerCommerce",
+      "request": {
+        "method": "POST",
+        "url": "{{env_baseUrl}}/registerCommerce",
+        "header": [],
+        "body": { "mode": "raw", "raw": "{{input_bodyJson}}" }
+      }
+    },
+    {
+      "id": "demo-registerBranch",
+      "name": "registerBranch",
+      "request": {
+        "method": "POST",
+        "url": "{{env_baseUrl}}/registerBranch",
+        "header": [],
+        "body": { "mode": "raw", "raw": "{{input_bodyJson}}" }
+      }
+    },
+    {
+      "id": "demo-verificationCommerce",
+      "name": "verificationCommerce",
+      "request": {
+        "method": "GET",
+        "url": "{{env_baseUrl}}/verificationCommerce",
+        "header": []
+      }
+    },
+    {
+      "id": "demo-registerQR",
+      "name": "registerQR",
+      "request": {
+        "method": "POST",
+        "url": "{{env_baseUrl}}/registerQR",
+        "header": [],
+        "body": { "mode": "raw", "raw": "{{input_bodyJson}}" }
+      }
+    },
+    {
+      "id": "demo-queryQR",
+      "name": "queryQR",
+      "request": {
+        "method": "POST",
+        "url": "{{env_baseUrl}}/queryQR",
+        "header": [],
+        "body": { "mode": "raw", "raw": "{{input_bodyJson}}" }
+      }
+    },
+    {
+      "id": "demo-queryCommerceByMerchant",
+      "name": "queryCommerceByMerchant",
+      "request": {
+        "method": "GET",
+        "url": "{{env_baseUrl}}/queryCommerceByMerchant",
+        "header": []
+      }
+    }
+  ]
+}

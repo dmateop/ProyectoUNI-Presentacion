@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "NEEDS_REVIEW",
+  "pending": {
+    "terminals": "Terminales no habilitadas: sin contrato revisado y autorizado en esta fase.",
+    "keyRegistration": "Registro de nuevas llaves (Key Manager) pendiente: sin contrato disponible. Solo se verifican llaves existentes."
+  },
+  "flows": [
+    {
+      "id": "FLOW-COMMERCE-ONLY",
+      "version": "1.0.0",
+      "label": "Solo comercio nuevo",
+      "commerceOrigins": ["NEW"],
+      "components": ["commerce"]
+    },
+    {
+      "id": "FLOW-COMMERCE-BRANCHES",
+      "version": "1.0.0",
+      "label": "Comercio con sucursales",
+      "commerceOrigins": ["NEW", "EXISTING"],
+      "components": ["commerce", "branches"]
+    },
+    {
+      "id": "FLOW-COMMERCE-QR",
+      "version": "1.0.0",
+      "label": "Comercio con llaves y QR",
+      "commerceOrigins": ["NEW", "EXISTING"],
+      "components": ["commerce", "keys", "qrs"]
+    },
+    {
+      "id": "FLOW-COMMERCE-COMPONENTS",
+      "version": "1.0.0",
+      "label": "Comercio con componentes combinados",
+      "commerceOrigins": ["NEW", "EXISTING"],
+      "components": ["commerce", "branches", "keys", "qrs"]
+    },
+    {
+      "id": "FLOW-EXISTING-COMMERCE",
+      "version": "1.0.0",
+      "label": "Comercio existente verificado",
+      "commerceOrigins": ["EXISTING"],
+      "components": ["commerce", "branches", "keys", "qrs"]
+    },
+    {
+      "id": "FLOW-CUSTOM",
+      "version": "1.0.0",
+      "label": "Selección personalizada",
+      "commerceOrigins": ["NEW", "EXISTING"],
+      "components": ["commerce", "branches", "keys", "qrs"]
+    }
+  ]
+}

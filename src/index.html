@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Commerce Regression QA</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">QA local-first · Fase 2</p>
+        <h1>Commerce Regression QA</h1>
+      </div>
+      <span class="mode-badge">DEMO · APIs reales bloqueadas</span>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-view="editor">Editor</button>
+      <button class="tab" data-view="regressions">Regresiones</button>
+      <button class="tab" data-view="flow">Flujo integrado</button>
+      <button class="tab" data-view="regression-auto">Regresión automatizada</button>
+      <button class="tab" data-view="results">Resultados</button>
+      <button class="tab" data-view="settings">Configuración</button>
+    </nav>
+
+    <main>
+      <section class="service-toolbar" aria-label="Configuración de regresión">
+        <label for="service-select">Servicio</label>
+        <select id="service-select"></select>
+        <span id="profile-label" class="muted">Perfil DEMO</span>
+      </section>
+      <p id="service-status" class="notice"></p>
+      <p id="resource-errors" class="validation-issues" role="alert"></p>
+
+      <section id="view-editor" class="view active">
+        <div class="section-heading">
+          <div>
+            <h2>Datos sintéticos</h2>
+            <p>
+              Una fila representa un registro local. Edita las celdas y
+              selecciona filas para preparar una regresión.
+            </p>
+          </div>
+          <div class="button-row">
+            <button id="add-row">Agregar fila</button>
+            <button id="duplicate-row">Duplicar selección</button>
+            <button id="move-up">Subir selección</button>
+            <button id="move-down">Bajar selección</button>
+            <button id="delete-row" class="secondary">
+              Eliminar selección
+            </button>
+          </div>
+        </div>
+        <div class="button-row import-row">
+          <button id="import-data" class="secondary">
+            Importar CSV/XLSX/JSON
+          </button>
+          <button id="paste-tsv" class="secondary">Pegar TSV</button>
+          <button id="save-data" class="secondary">Guardar datos</button>
+          <button id="export-json" class="secondary">Exportar JSON</button>
+          <span id="row-count" class="muted"></span>
+          <span id="validation-count" class="muted"></span>
+        </div>
+        <div
+          id="grid"
+          class="data-grid"
+          aria-label="Tabla de datos sintéticos"
+        ></div>
+        <details id="resolved-data-panel">
+          <summary>Datos resueltos (solo lectura)</summary>
+          <pre id="resolved-data">Selecciona una fila para consultar su origen.</pre>
+        </details>
+      </section>
+
+      <section id="view-regressions" class="view" hidden>
+        <div class="section-heading">
+          <div>
+            <h2>Preparar y ejecutar</h2>
+            <p>
+              Una operación por fila. Mock no abre conexiones; Newman usa
+              exclusivamente una fixture efímera en 127.0.0.1.
+            </p>
+          </div>
+        </div>
+        <div class="run-card">
+          <label for="execution-engine">Motor DEMO</label>
+          <select id="execution-engine">
+            <option value="MOCK">Simulación sin red (Mock)</option>
+            <option value="LOOPBACK">
+              Newman · fixture loopback sintética
+            </option>
+          </select>
+          <p><strong>Servicio:</strong> <span id="run-service"></span></p>
+          <p>
+            <strong>Filas seleccionadas:</strong>
+            <span id="selected-count">0</span>
+          </p>
+          <div class="button-row">
+            <button id="preview-run">Validar y previsualizar sin envío</button>
+            <button id="run-demo" class="primary">
+              Preparar lote y simular
+            </button>
+            <button id="cancel-run" class="secondary" disabled>Cancelar</button>
+          </div>
+          <progress id="progress" max="1" value="0"></progress>
+          <p id="progress-label" role="status">Sin ejecución activa.</p>
+          <ul id="validation-issues" class="validation-issues"></ul>
+          <details>
+            <summary>
+              Petición depurada por fila (IDs regenerados al ejecutar)
+            </summary>
+            <pre id="request-preview"></pre>
+          </details>
+        </div>
+      </section>
+
+      <section id="view-flow" class="view" hidden>
+        <div class="section-heading">
+          <div>
+            <h2>Flujo integrado (DEMO)</h2>
+            <p>
+              Edita el workspace relacionado en JSON sintético, prepara el plan
+              (sin envío) y ejecútalo en modo sin red o en la fixture loopback.
+              Las llaves nuevas y las terminales siguen bloqueadas.
+            </p>
+          </div>
+        </div>
+        <div class="run-card">
+          <label for="flow-select">Flujo</label>
+          <select id="flow-select"></select>
+          <label for="flow-workspace">Workspace relacionado (JSON)</label>
+          <textarea
+            id="flow-workspace"
+            rows="14"
+            spellcheck="false"
+            aria-describedby="flow-summary"
+          ></textarea>
+          <div class="button-row">
+            <button id="flow-load-example" class="secondary">
+              Cargar ejemplo sintético
+            </button>
+            <button id="flow-open-workspace" class="secondary">
+              Abrir workspace JSON
+            </button>
+            <button id="flow-save-workspace" class="secondary">
+              Guardar workspace JSON
+            </button>
+            <button id="flow-prepare">Preparar y previsualizar sin envío</button>
+            <button id="flow-run" class="primary" disabled>Ejecutar flujo</button>
+            <button id="flow-cancel" class="secondary" disabled>Cancelar</button>
+          </div>
+          <p id="flow-summary" class="muted" role="status"></p>
+          <ul id="flow-issues" class="validation-issues"></ul>
+          <progress id="flow-progress" max="1" value="0"></progress>
+          <p id="flow-progress-label" role="status">Sin ejecución activa.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Paso</th>
+                <th>Operación</th>
+                <th>Comercio</th>
+                <th>Prerrequisitos</th>
+                <th>Efecto</th>
+                <th>Estado</th>
+                <th>Efecto operativo · motivo</th>
+              </tr>
+            </thead>
+            <tbody id="flow-steps-body"></tbody>
+          </table>
+        </div>
+        <div class="section-heading">
+          <div>
+            <h2>Datos generados (DEMO sintético)</h2>
+            <p>
+              Identificadores de la última ejecución para reutilizarlos en la
+              prueba. Son sintéticos, solo se muestran aquí y no se guardan en
+              el journal ni en los informes.
+            </p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Comercio</th>
+                <th>Paso</th>
+                <th>Tipo</th>
+                <th>Valor sintético</th>
+              </tr>
+            </thead>
+            <tbody id="flow-generated-body"></tbody>
+          </table>
+        </div>
+        <div class="section-heading">
+          <div>
+            <h2>Journal de flujos</h2>
+            <p>
+              Runs guardados localmente. Los pasos inciertos no se reenvían
+              automáticamente; requieren conciliación manual.
+            </p>
+          </div>
+          <button id="flow-refresh-journal" class="secondary">Actualizar</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>Flujo</th>
+                <th>Estado</th>
+                <th>Concluidos</th>
+                <th>No enviados</th>
+                <th>Inciertos</th>
+                <th>Actualizado</th>
+              </tr>
+            </thead>
+            <tbody id="flow-journal-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-regression-auto" class="view" hidden>
+        <div class="section-heading">
+          <div>
+            <h2>Regresión automatizada (DEMO)</h2>
+            <p>
+              Ejecuta un perfil de regresión sobre un workspace sintético. Las
+              aserciones se evalúan por política; las líneas base requieren
+              aprobación explícita y son inmutables. Sin APIs reales.
+            </p>
+          </div>
+        </div>
+        <div class="run-card">
+          <label for="reg-profile">Perfil de regresión</label>
+          <select id="reg-profile"></select>
+          <p id="reg-profile-info" class="muted" role="status"></p>
+          <label for="reg-variant">Variante</label>
+          <select id="reg-variant"></select>
+          <label for="reg-engine">Motor</label>
+          <select id="reg-engine">
+            <option value="MOCK">Simulación sin red (Mock)</option>
+            <option value="LOOPBACK">Newman · fixture loopback sintética</option>
+          </select>
+          <label for="reg-workspace">Workspace relacionado (JSON)</label>
+          <textarea
+            id="reg-workspace"
+            rows="10"
+            spellcheck="false"
+            aria-describedby="reg-summary"
+          ></textarea>
+          <div class="button-row">
+            <button id="reg-load-example" class="secondary">
+              Cargar ejemplo sintético
+            </button>
+            <button id="reg-run" class="primary">Ejecutar regresión</button>
+            <button id="reg-cancel" class="secondary" disabled>Cancelar</button>
+          </div>
+          <p id="reg-summary" class="muted" role="status"></p>
+          <ul id="reg-issues" class="validation-issues"></ul>
+          <progress id="reg-progress" max="1" value="0"></progress>
+          <p id="reg-progress-label" role="status">Sin ejecución activa.</p>
+        </div>
+        <div class="table-wrap">
+          <div class="button-row">
+            <label for="reg-filter-operation">Operación</label>
+            <select id="reg-filter-operation">
+              <option value="">Todas</option>
+            </select>
+            <label for="reg-filter-status">Resultado</label>
+            <select id="reg-filter-status">
+              <option value="">Todos</option>
+            </select>
+            <label for="reg-filter-comparison">Comparación</label>
+            <select id="reg-filter-comparison">
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Paso</th>
+                <th>Operación</th>
+                <th>Política</th>
+                <th>Estado</th>
+                <th>Aserciones (obligatorias)</th>
+              </tr>
+            </thead>
+            <tbody id="reg-steps-body"></tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <h3>Detalle de aserciones y bloqueos</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>Paso</th>
+                <th>Aserción</th>
+                <th>Obligatoria</th>
+                <th>Resultado</th>
+                <th>Motivo</th>
+              </tr>
+            </thead>
+            <tbody id="reg-checks-body"></tbody>
+          </table>
+        </div>
+        <div class="section-heading">
+          <div>
+            <h2>Línea base y comparación</h2>
+            <p>
+              Aprueba la última ejecución completada como línea base local. Las
+              líneas base no se editan ni se sobrescriben. Comparar solo es
+              válido con el mismo perfil, variante, recursos y origen.
+            </p>
+          </div>
+        </div>
+        <div class="run-card">
+          <p id="reg-eval-summary" class="muted" role="status"></p>
+          <label for="reg-baseline-label">Etiqueta de la línea base</label>
+          <input id="reg-baseline-label" type="text" maxlength="80" disabled />
+          <label for="reg-baseline-reason">Motivo de la aprobación</label>
+          <input id="reg-baseline-reason" type="text" maxlength="200" disabled />
+          <div class="button-row">
+            <button id="reg-approve" class="primary" disabled>
+              Aprobar como línea base
+            </button>
+            <button id="reg-refresh-baselines" class="secondary">Actualizar líneas base</button>
+          </div>
+          <label for="reg-baseline-select">Línea base</label>
+          <select id="reg-baseline-select"></select>
+          <div class="button-row">
+            <button id="reg-compare" class="secondary" disabled>Comparar con la línea base</button>
+          </div>
+          <p id="reg-compare-summary" class="muted" role="status"></p>
+          <ul id="reg-compare-reasons" class="validation-issues"></ul>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Paso</th>
+                <th>Campo</th>
+                <th>Tipo de cambio</th>
+                <th>Esperado</th>
+                <th>Observado</th>
+              </tr>
+            </thead>
+            <tbody id="reg-findings-body"></tbody>
+          </table>
+        </div>
+        <div class="section-heading">
+          <div>
+            <h2>Cobertura e histórico local</h2>
+            <p>
+              La cobertura conserva sus denominadores explícitos. El histórico
+              solo guarda estados, aserciones depuradas y métricas; no guarda
+              identificadores generados, peticiones ni cuerpos.
+            </p>
+          </div>
+          <div class="button-row">
+            <button id="reg-refresh-history" class="secondary">
+              Actualizar histórico
+            </button>
+            <button id="reg-export-history" class="secondary" disabled>
+              Exportar ejecución
+            </button>
+          </div>
+        </div>
+        <div class="run-card">
+          <p id="reg-coverage-summary" class="muted" role="status"></p>
+          <table>
+            <thead>
+              <tr>
+                <th>Métrica</th>
+                <th>Resultado</th>
+              </tr>
+            </thead>
+            <tbody id="reg-coverage-body"></tbody>
+          </table>
+          <label for="reg-history-select">Ejecución histórica</label>
+          <select id="reg-history-select"></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>Perfil</th>
+                <th>Motor</th>
+                <th>Estado</th>
+                <th>Aprobados / planificados</th>
+                <th>Finalizado</th>
+              </tr>
+            </thead>
+            <tbody id="reg-history-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-results" class="view" hidden>
+        <div class="section-heading">
+          <div>
+            <h2>Resultados locales</h2>
+            <p>
+              Los resultados DEMO están simulados. No contienen peticiones,
+              credenciales ni cuerpos de respuesta.
+            </p>
+          </div>
+          <div class="button-row">
+            <button id="export-report" class="secondary" disabled>
+              Exportar reporte HTML/JSON
+            </button>
+            <button id="export-excel" class="secondary">Exportar Excel</button>
+          </div>
+        </div>
+        <div id="result-summary" class="result-summary muted">
+          Aún no hay resultados.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fila</th>
+                <th>Operación</th>
+                <th>Estado</th>
+                <th>HTTP</th>
+                <th>Duración (ms)</th>
+                <th>Aserciones</th>
+                <th>Respuesta</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="view-settings" class="view" hidden>
+        <h2>Configuración y límites</h2>
+        <dl class="settings-list">
+          <dt>Ambiente</dt>
+          <dd>DEMO Mock sin red o fixture Newman loopback</dd>
+          <dt>Perfil local</dt>
+          <dd id="data-directory">Cargando…</dd>
+          <dt>Fuentes JSON sintéticas</dt>
+          <dd>
+            <span id="json-directory">Cargando…</span>
+            <button id="reload-json" class="secondary">Recargar JSON</button>
+            <pre id="json-diagnostics"></pre>
+          </dd>
+          <dt>Protección de secretos</dt>
+          <dd>
+            Sin secretos persistidos; safeStorage:
+            <span id="safe-storage-state">Cargando…</span>
+          </dd>
+          <dt>APIs reales</dt>
+          <dd>Deshabilitadas en esta fase.</dd>
+        </dl>
+        <p class="notice">
+          No se ejecutan colecciones importadas. Los metadatos de demostración
+          son parciales y requieren conciliación con contratos aprobados antes
+          de habilitar una API real.
+        </p>
+        <p class="muted">
+          Terminales y registro de nuevas llaves están pendientes. La
+          comparación de líneas base, decodificación QR específica y
+          validaciones Oracle/logs se reservan para una fase futura.
+        </p>
+      </section>
+    </main>
+
+    <p id="notification" class="notification" role="alert" hidden></p>
+    <dialog id="tsv-dialog">
+      <form method="dialog" class="dialog-content">
+        <h2>Importar texto TSV</h2>
+        <p>
+          Primera línea: claves de campo (companyId, commerceName, etc.).
+          Después, valores separados por tabuladores. No se asigna por posición.
+        </p>
+        <textarea id="tsv-input" rows="8" spellcheck="false"></textarea>
+        <div class="button-row">
+          <button id="confirm-tsv" value="import" class="primary">
+            Agregar filas
+          </button>
+          <button value="cancel" class="secondary">Cancelar</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "schemaVersion": 1,
+      "profileId": "REG-COMMERCE",
+      "version": 1,
+      "label": "Alta de comercio (positiva)",
+      "workflowTemplateId": "FLOW-COMMERCE-ONLY",
+      "mode": "REGRESSION",
+      "syntheticOnly": true,
+      "reviewStatus": "DEMO_ONLY",
+      "status": "EXECUTABLE",
+      "variants": [
+        {
+          "variantId": "positive-commerce",
+          "kind": "POSITIVE",
+          "policies": [
+            { "operationId": "registerCommerce", "assertionPolicyId": "DEMO-REGISTER-COMMERCE-POS-V1" }
+          ]
+        }
+      ],
+      "errorPolicy": "CONTINUE_INDEPENDENT"
+    },
+    {
+      "schemaVersion": 1,
+      "profileId": "REG-BRANCH",
+      "version": 1,
+      "label": "Alta de comercio y sucursales (positiva)",
+      "workflowTemplateId": "FLOW-COMMERCE-BRANCHES",
+      "mode": "REGRESSION",
+      "syntheticOnly": true,
+      "reviewStatus": "DEMO_ONLY",
+      "status": "EXECUTABLE",
+      "variants": [
+        {
+          "variantId": "positive-branch",
+          "kind": "POSITIVE",
+          "policies": [
+            { "operationId": "registerCommerce", "assertionPolicyId": "DEMO-REGISTER-COMMERCE-POS-V1" },
+            { "operationId": "registerBranch", "assertionPolicyId": "DEMO-REGISTER-BRANCH-POS-V1" }
+          ]
+        }
+      ],
+      "errorPolicy": "CONTINUE_INDEPENDENT"
+    },
+    {
+      "schemaVersion": 1,
+      "profileId": "REG-QR-STATIC",
+      "version": 1,
+      "label": "Comercio, verificación de llave y QR estático (positiva)",
+      "workflowTemplateId": "FLOW-COMMERCE-QR",
+      "mode": "REGRESSION",
+      "syntheticOnly": true,
+      "reviewStatus": "DEMO_ONLY",
+      "status": "EXECUTABLE",
+      "variants": [
+        {
+          "variantId": "positive-qr-static",
+          "kind": "POSITIVE",
+          "policies": [
+            { "operationId": "registerCommerce", "assertionPolicyId": "DEMO-REGISTER-COMMERCE-POS-V1" },
+            { "operationId": "verificationCommerce", "assertionPolicyId": "DEMO-VERIFY-COMMERCE-POS-V1" },
+            { "operationId": "registerQR", "assertionPolicyId": "DEMO-REGISTER-QR-POS-V1" },
+            { "operationId": "queryQR", "assertionPolicyId": "DEMO-QUERY-QR-POS-V1" }
+          ]
+        }
+      ],
+      "errorPolicy": "CONTINUE_INDEPENDENT"
+    },
+    {
+      "schemaVersion": 1,
+      "profileId": "REG-QR-DYNAMIC",
+      "version": 1,
+      "label": "QR dinámico (positiva)",
+      "workflowTemplateId": "FLOW-COMMERCE-QR",
+      "mode": "REGRESSION",
+      "syntheticOnly": true,
+      "reviewStatus": "DEMO_ONLY",
+      "status": "PENDING",
+      "pendingReason": "Sin políticas de QR dinámico ni datos de monto aplicables revisados; no se ejecuta.",
+      "variants": [
+        {
+          "variantId": "positive-qr-dynamic",
+          "kind": "POSITIVE",
+          "policies": [
+            { "operationId": "registerQR", "assertionPolicyId": "DEMO-REGISTER-QR-POS-V1" }
+          ]
+        }
+      ],
+      "errorPolicy": "CONTINUE_INDEPENDENT"
+    },
+    {
+      "schemaVersion": 1,
+      "profileId": "REG-NEGATIVE",
+      "version": 1,
+      "label": "Negativa controlada: omisión de nombre de comercio",
+      "workflowTemplateId": "FLOW-COMMERCE-ONLY",
+      "mode": "REGRESSION",
+      "syntheticOnly": true,
+      "reviewStatus": "DEMO_ONLY",
+      "status": "EXECUTABLE",
+      "variants": [
+        {
+          "variantId": "neg-missing-commerce-name",
+          "kind": "NEGATIVE",
+          "policies": [
+            { "operationId": "registerCommerce", "assertionPolicyId": "DEMO-REGISTER-COMMERCE-NEG-V1" }
+          ],
+          "mutation": { "fieldId": "commerceName", "kind": "OMIT_FIELD" }
+        }
+      ],
+      "errorPolicy": "CONTINUE_INDEPENDENT"
+    }
+  ]
+}

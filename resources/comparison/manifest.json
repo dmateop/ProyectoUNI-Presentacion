@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "DEMO_ONLY",
+  "policies": [
+    {
+      "comparisonPolicyId": "DEMO-COMPARISON-V1",
+      "version": 1,
+      "reviewStatus": "DEMO_ONLY",
+      "arrayRules": {
+        "assertions": "SET",
+        "generatedKinds": "SET"
+      },
+      "duplicateLogicalKeys": "REJECT",
+      "operations": [
+        {
+          "operationId": "registerCommerce",
+          "variantKind": "POSITIVE",
+          "rules": [
+            { "path": "/MerchantID", "mode": "SYMBOLIC_REFERENCE", "required": true, "outputName": "merchantId" },
+            { "path": "/Status", "mode": "EXACT", "required": true, "outputName": "status" },
+            { "path": "/EnrollmentId", "mode": "VOLATILE_FORMAT", "required": true, "outputName": "enrollmentId", "format": "string" }
+          ]
+        },
+        {
+          "operationId": "registerCommerce",
+          "variantKind": "NEGATIVE",
+          "rules": [
+            { "path": "/Status", "mode": "EXACT", "required": true, "outputName": "status" }
+          ]
+        },
+        {
+          "operationId": "registerBranch",
+          "variantKind": "POSITIVE",
+          "rules": [
+            { "path": "/MerchantID", "mode": "SYMBOLIC_REFERENCE", "required": true, "outputName": "branchMerchantId" },
+            { "path": "/Status", "mode": "EXACT", "required": true, "outputName": "status" }
+          ]
+        },
+        {
+          "operationId": "verificationCommerce",
+          "variantKind": "POSITIVE",
+          "rules": [
+            { "path": "/MerchantId", "mode": "SYMBOLIC_REFERENCE", "required": true, "outputName": "merchantId" },
+            { "path": "/KeyInfo", "mode": "SET", "required": true, "outputName": "keyInfo" }
+          ]
+        },
+        {
+          "operationId": "registerQR",
+          "variantKind": "POSITIVE",
+          "rules": [
+            { "path": "/QRCodeId", "mode": "SYMBOLIC_REFERENCE", "required": true, "outputName": "qrCodeId" },
+            { "path": "/securityCode", "mode": "SYMBOLIC_REFERENCE", "required": true, "outputName": "securityCode" },
+            { "path": "/QRStatus", "mode": "EXACT", "required": true, "outputName": "qrStatus" }
+          ]
+        },
+        {
+          "operationId": "queryQR",
+          "variantKind": "POSITIVE",
+          "rules": [
+            { "path": "/QRCodeId", "mode": "SYMBOLIC_REFERENCE", "required": true, "outputName": "qrCodeId" },
+            { "path": "/QRStatus", "mode": "EXACT", "required": true, "outputName": "qrStatus" }
+          ]
+        }
+      ]
+    }
+  ]
+}

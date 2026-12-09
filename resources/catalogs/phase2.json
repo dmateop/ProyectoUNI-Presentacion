@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 2,
+  "catalogs": {
+    "BANKS": [
+      { "value": "0001", "label": "BBOG - Banco de Bogotá" },
+      { "value": "0002", "label": "BPOP - Banco Popular" },
+      { "value": "0023", "label": "BOCC - Banco de Occidente" },
+      { "value": "0052", "label": "BAVV - Banco AV Villas" },
+      { "value": "0097", "label": "DALE - dale!" }
+    ],
+    "CAMERAS": [
+      { "value": "ENT", "label": "RBM" },
+      { "value": "GOU", "label": "Goupayments" },
+      { "value": "GOUENT", "label": "Mixto" }
+    ],
+    "PERSON_TYPES": [
+      { "value": "PN", "label": "Persona natural" },
+      { "value": "PJ", "label": "Persona jurídica" }
+    ],
+    "REGISTER_DOCUMENTS": [
+      { "value": "CC", "label": "CC" },
+      { "value": "CE", "label": "CE" },
+      { "value": "NUIP", "label": "NUIP" },
+      { "value": "PPT", "label": "PPT" },
+      { "value": "NIT", "label": "NIT" },
+      { "value": "PEP", "label": "PEP" },
+      { "value": "PAS", "label": "PAS" },
+      { "value": "TDI", "label": "TDI" },
+      { "value": "RC", "label": "RC" }
+    ],
+    "ACCOUNT_TYPES": [
+      { "value": "CAHO", "label": "CAHO" },
+      { "value": "CCTE", "label": "CCTE" },
+      { "value": "DBMO", "label": "DBMO" },
+      { "value": "DORD", "label": "DORD" },
+      { "value": "DBMI", "label": "DBMI" }
+    ],
+    "BOOLEANS": [
+      { "value": "true", "label": "Sí" },
+      { "value": "false", "label": "No" }
+    ],
+    "QR_TYPES": [
+      { "value": "STATIC", "label": "Estático" },
+      { "value": "DYNAMIC", "label": "Dinámico" }
+    ],
+    "PARTY_TYPES": [
+      { "value": "PERSON", "label": "Persona" },
+      { "value": "COMMERCE", "label": "Comercio" }
+    ]
+  },
+  "keyCorrespondence": [
+    { "number": "1", "name": "USERIDENTIFICATION", "coreCode": "NRIC" },
+    { "number": "2", "name": "MSISDN", "coreCode": "M" },
+    { "number": "3", "name": "EMAIL", "coreCode": "E" },
+    { "number": "4", "name": "ALIAS", "coreCode": "O" },
+    { "number": "5", "name": "MERCHANTID", "coreCode": "B" }
+  ],
+  "keyProvenance": {
+    "documentVersion": "4.17",
+    "sheet": "Operación6_Request",
+    "row": 49
+  },
+  "keyReviewStatus": "NEEDS_REVIEW"
+}

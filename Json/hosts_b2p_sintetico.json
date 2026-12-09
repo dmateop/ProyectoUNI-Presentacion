@@ -1,0 +1,34 @@
+{
+    "0097": {
+        "acct_validate": "https://vpce-sintetico.example.com/qa/Core_Transaccional/Key_Management/QueryKey",
+        "transaction": "https://vpce-sintetico.example.com/qa/Core_Transaccional/rielesb2p/payments",
+        "apigw_api_id": "apikey-sintetica-qa-0001",
+        "nit": "900000097",
+        "entorno": "QA",
+        "descripcion": "Servidor principal de clientes"
+    },
+    "0023": {
+        "acct_validate": "https://vpce-sintetico.example.com/qa/Core_Transaccional/Key_Management/QueryKey",
+        "transaction": "https://vpce-sintetico.example.com/qa/Core_Transaccional/rielesb2p/payments",
+        "apigw_api_id": "apikey-sintetica-qa-0001",
+        "nit": "900000023",
+        "entorno": "QA",
+        "descripcion": "Servidor principal de clientes"
+    },
+    "0052": {
+        "acct_validate": "https://vpce-sintetico.example.com/qa/Core_Transaccional/Key_Management/QueryKey",
+        "transaction": "https://vpce-sintetico.example.com/qa/Core_Transaccional/rielesb2p/payments",
+        "apigw_api_id": "apikey-sintetica-qa-0001",
+        "nit": "900000052",
+        "entorno": "QA",
+        "descripcion": "Servidor principal de clientes"
+    },
+    "0002": {
+        "acct_validate": "https://vpce-sintetico.example.com/qa/Core_Transaccional/Key_Management/QueryKey",
+        "transaction": "https://vpce-sintetico.example.com/qa/Core_Transaccional/rielesb2p/payments",
+        "apigw_api_id": "apikey-sintetica-qa-0001",
+        "nit": "900000002",
+        "entorno": "QA",
+        "descripcion": "Servidor principal de clientes"
+    }
+}

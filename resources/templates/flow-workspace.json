@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "environmentId": "DEMO",
+  "commerces": [
+    {
+      "ref": "COM-A",
+      "selected": true,
+      "origin": "NEW",
+      "fields": {
+        "companyId": "0097",
+        "camera": "ENT",
+        "commerceName": "Comercio Sintetico A"
+      }
+    },
+    {
+      "ref": "COM-B",
+      "selected": true,
+      "origin": "NEW",
+      "fields": {
+        "companyId": "0001",
+        "camera": "GOU",
+        "commerceName": "Comercio Sintetico B"
+      }
+    }
+  ],
+  "branches": [
+    {
+      "ref": "BR-A1",
+      "commerceRef": "COM-A",
+      "selected": true,
+      "fields": { "companyId": "0097", "camera": "ENT", "branchName": "Norte" }
+    },
+    {
+      "ref": "BR-B1",
+      "commerceRef": "COM-B",
+      "selected": true,
+      "fields": { "companyId": "0001", "camera": "GOU", "branchName": "Centro" }
+    }
+  ],
+  "keys": [
+    {
+      "ref": "KEY-A",
+      "commerceRef": "COM-A",
+      "selected": true,
+      "mode": "VERIFY_EXISTING",
+      "keyType": "MERCHANTID",
+      "keyValue": ""
+    },
+    {
+      "ref": "KEY-B",
+      "commerceRef": "COM-B",
+      "selected": true,
+      "mode": "VERIFY_EXISTING",
+      "keyType": "MERCHANTID",
+      "keyValue": ""
+    }
+  ],
+  "qrs": [
+    {
+      "ref": "QR-A1",
+      "commerceRef": "COM-A",
+      "keyRef": "KEY-A",
+      "selected": true,
+      "queryAfterCreation": true,
+      "fields": {
+        "companyId": "0097",
+        "camera": "ENT",
+        "partyType": "COMMERCE",
+        "qrType": "STATIC",
+        "amount": "0"
+      }
+    }
+  ],
+  "terminals": []
+}

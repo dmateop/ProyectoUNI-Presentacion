@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "NEEDS_REVIEW",
+  "environmentId": "DEMO",
+  "scheme": "Bearer",
+  "tokenPrefix": "SYNTH-",
+  "ttlSeconds": 300,
+  "syntheticToken": "SYNTH-DEMO-REPLACE-WITH-APPROVED-SYNTHETIC-TOKEN"
+}

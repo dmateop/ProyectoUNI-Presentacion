@@ -1,0 +1,12 @@
+{
+  "id": "demo",
+  "label": "DEMO local",
+  "mode": "DEMO",
+  "operations": [
+    "registerCommerce",
+    "registerBranch",
+    "verificationCommerce",
+    "registerQR",
+    "queryQR"
+  ]
+}

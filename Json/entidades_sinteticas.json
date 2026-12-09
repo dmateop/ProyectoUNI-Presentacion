@@ -1,0 +1,98 @@
+[
+    {
+        "fiid": "0001",
+        "nit": "900000001",
+        "nombre": "BANCO SINTETICO A",
+        "nodo": "Gou Payments",
+        "sponsor": "0001",
+        "nitSponsor": "900000001"
+    },
+    {
+        "fiid": "0002",
+        "nit": "900000002",
+        "nombre": "BANCO SINTETICO B",
+        "nodo": "Gou Payments",
+        "sponsor": "0002",
+        "nitSponsor": "900000002"
+    },
+    {
+        "fiid": "0023",
+        "nit": "900000023",
+        "nombre": "BANCO SINTETICO C",
+        "nodo": "Gou Payments",
+        "sponsor": "0023",
+        "nitSponsor": "900000023"
+    },
+    {
+        "fiid": "0097",
+        "nit": "900000097",
+        "nombre": "FINTECH SINTETICA E",
+        "nodo": "Gou Payments",
+        "sponsor": "0097",
+        "nitSponsor": "900000097"
+    },
+    {
+        "fiid": "0052",
+        "nit": "900000052",
+        "nombre": "BANCO SINTETICO D",
+        "nodo": "Gou Payments",
+        "sponsor": "0052",
+        "nitSponsor": "900000052"
+    },
+    {
+        "fiid": "OA04",
+        "nit": "800000104",
+        "nombre": "FIDUCIARIA SINTETICA 1",
+        "nodo": "Gou Payments",
+        "sponsor": "0023",
+        "nitSponsor": "900000023"
+    },
+    {
+        "fiid": "BA01",
+        "nit": "800000201",
+        "nombre": "PENSIONES SINTETICA 1",
+        "nodo": "Gou Payments",
+        "sponsor": "0001",
+        "nitSponsor": "900000001"
+    },
+    {
+        "fiid": "OA01",
+        "nit": "901000101",
+        "nombre": "TECH SINTETICA 1 S.A.S",
+        "nodo": "Gou Payments",
+        "sponsor": "0023",
+        "nitSponsor": "900000023"
+    },
+    {
+        "fiid": "OA02",
+        "nit": "901000102",
+        "nombre": "SOLUCIONES SINTETICA 2 S.A.S",
+        "nodo": "Gou Payments",
+        "sponsor": "0023",
+        "nitSponsor": "900000023"
+    },
+    {
+        "fiid": "AA01",
+        "nit": "800000301",
+        "nombre": "SEGUROS SINTETICA 1",
+        "nodo": "Gou Payments",
+        "sponsor": "0052",
+        "nitSponsor": "900000052"
+    },
+    {
+        "fiid": "BA02",
+        "nit": "800000202",
+        "nombre": "FIDUCIARIA SINTETICA 2",
+        "nodo": "Gou Payments",
+        "sponsor": "0001",
+        "nitSponsor": "900000001"
+    },
+    {
+        "fiid": "OA05",
+        "nit": "830000105",
+        "nombre": "RED SINTETICA 5 SAS",
+        "nodo": "Gou Payments",
+        "sponsor": "0023",
+        "nitSponsor": "900000023"
+    }
+]

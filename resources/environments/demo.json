@@ -1,0 +1,6 @@
+{
+  "id": "demo",
+  "label": "DEMO sin red",
+  "apiExecutionEnabled": false,
+  "description": "El executor DEMO es simulado y no realiza llamadas de red."
+}

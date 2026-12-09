@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "reviewStatus": "DEMO_ONLY",
+  "catalog": [
+    { "assertionId": "COM.REG.HTTP", "label": "Alta de comercio: HTTP esperado", "level": "TECHNICAL", "protects": "DETECTION" },
+    { "assertionId": "COM.REG.JSON", "label": "Alta de comercio: cuerpo JSON válido", "level": "CONTRACT", "protects": "DEPENDENCY" },
+    { "assertionId": "COM.REG.CODE", "label": "Alta de comercio: código de negocio esperado", "level": "BUSINESS", "protects": "DETECTION" },
+    { "assertionId": "COM.REG.MERCHANT_ID", "label": "Alta de comercio: Merchant ID presente como texto", "level": "CONTRACT", "protects": "DEPENDENCY" },
+    { "assertionId": "BRA.REG.HTTP", "label": "Alta de sucursal: HTTP esperado", "level": "TECHNICAL", "protects": "DETECTION" },
+    { "assertionId": "BRA.REG.JSON", "label": "Alta de sucursal: cuerpo JSON válido", "level": "CONTRACT", "protects": "DEPENDENCY" },
+    { "assertionId": "BRA.REG.CODE", "label": "Alta de sucursal: código de negocio esperado", "level": "BUSINESS", "protects": "DETECTION" },
+    { "assertionId": "BRA.REG.MERCHANT_ID", "label": "Alta de sucursal: identificador propio presente", "level": "CONTRACT", "protects": "DEPENDENCY" },
+    { "assertionId": "VER.REG.HTTP", "label": "Verificación: HTTP esperado", "level": "TECHNICAL", "protects": "DETECTION" },
+    { "assertionId": "VER.REG.JSON", "label": "Verificación: cuerpo JSON válido", "level": "CONTRACT", "protects": "DEPENDENCY" },
+    { "assertionId": "VER.REG.MERCHANT_ID", "label": "Verificación: MerchantId coincide con el solicitado", "level": "INTEGRATION", "protects": "DEPENDENCY" },
+    { "assertionId": "VER.REG.KEYS", "label": "Verificación: lista de llaves presente", "level": "CONTRACT", "protects": "DEPENDENCY" },
+    { "assertionId": "QRS.REG.HTTP", "label": "Alta de QR: HTTP esperado", "level": "TECHNICAL", "protects": "DETECTION" },
+    { "assertionId": "QRS.REG.JSON", "label": "Alta de QR: cuerpo JSON válido", "level": "CONTRACT", "protects": "DEPENDENCY" },
+    { "assertionId": "QRS.REG.CODE", "label": "Alta de QR: estado de negocio esperado", "level": "BUSINESS", "protects": "DETECTION" },
+    { "assertionId": "QRS.REG.SECURITY_CODE", "label": "Alta de QR: código de consulta distinto del identificador de QR", "level": "INTEGRATION", "protects": "DEPENDENCY" },
+    { "assertionId": "QRQ.REG.HTTP", "label": "Consulta de QR: HTTP esperado", "level": "TECHNICAL", "protects": "DETECTION" },
+    { "assertionId": "QRQ.REG.JSON", "label": "Consulta de QR: cuerpo JSON válido", "level": "CONTRACT", "protects": "DETECTION" },
+    { "assertionId": "QRQ.REG.QR_CODE_ID", "label": "Consulta de QR: identificador de QR presente", "level": "INTEGRATION", "protects": "DETECTION" },
+    { "assertionId": "NEG.REG.HTTP", "label": "Negativa: rechazo con HTTP esperado", "level": "TECHNICAL", "protects": "DETECTION" },
+    { "assertionId": "NEG.REG.NO_RECORD", "label": "Negativa: no se devuelve identificador de comercio", "level": "INTEGRATION", "protects": "DEPENDENCY" }
+  ],
+  "policies": [
+    {
+      "policyId": "DEMO-REGISTER-COMMERCE-POS-V1",
+      "version": 1,
+      "operationId": "registerCommerce",
+      "variantKind": "POSITIVE",
+      "reviewStatus": "DEMO_ONLY",
+      "source": "fixture-stateful (contrato sintético, no certificado)",
+      "expectedHttp": [201],
+      "expectedBusinessCodes": ["OK"],
+      "requiredAssertions": ["COM.REG.HTTP", "COM.REG.JSON", "COM.REG.CODE", "COM.REG.MERCHANT_ID"],
+      "optionalAssertions": []
+    },
+    {
+      "policyId": "DEMO-REGISTER-BRANCH-POS-V1",
+      "version": 1,
+      "operationId": "registerBranch",
+      "variantKind": "POSITIVE",
+      "reviewStatus": "DEMO_ONLY",
+      "source": "fixture-stateful (contrato sintético, no certificado)",
+      "expectedHttp": [201],
+      "expectedBusinessCodes": ["OK"],
+      "requiredAssertions": ["BRA.REG.HTTP", "BRA.REG.JSON", "BRA.REG.CODE", "BRA.REG.MERCHANT_ID"],
+      "optionalAssertions": []
+    },
+    {
+      "policyId": "DEMO-VERIFY-COMMERCE-POS-V1",
+      "version": 1,
+      "operationId": "verificationCommerce",
+      "variantKind": "POSITIVE",
+      "reviewStatus": "DEMO_ONLY",
+      "source": "fixture-stateful (contrato sintético, no certificado)",
+      "expectedHttp": [200],
+      "expectedBusinessCodes": [],
+      "requiredAssertions": ["VER.REG.HTTP", "VER.REG.JSON", "VER.REG.MERCHANT_ID", "VER.REG.KEYS"],
+      "optionalAssertions": []
+    },
+    {
+      "policyId": "DEMO-REGISTER-QR-POS-V1",
+      "version": 1,
+      "operationId": "registerQR",
+      "variantKind": "POSITIVE",
+      "reviewStatus": "DEMO_ONLY",
+      "source": "fixture-stateful (contrato sintético, no certificado)",
+      "expectedHttp": [201],
+      "expectedBusinessCodes": ["ACTIVE"],
+      "requiredAssertions": ["QRS.REG.HTTP", "QRS.REG.JSON", "QRS.REG.CODE", "QRS.REG.SECURITY_CODE"],
+      "optionalAssertions": []
+    },
+    {
+      "policyId": "DEMO-QUERY-QR-POS-V1",
+      "version": 1,
+      "operationId": "queryQR",
+      "variantKind": "POSITIVE",
+      "reviewStatus": "DEMO_ONLY",
+      "source": "fixture-stateful (contrato sintético, no certificado)",
+      "expectedHttp": [200],
+      "expectedBusinessCodes": [],
+      "requiredAssertions": ["QRQ.REG.HTTP", "QRQ.REG.JSON", "QRQ.REG.QR_CODE_ID"],
+      "optionalAssertions": []
+    },
+    {
+      "policyId": "DEMO-REGISTER-COMMERCE-NEG-V1",
+      "version": 1,
+      "operationId": "registerCommerce",
+      "variantKind": "NEGATIVE",
+      "reviewStatus": "DEMO_ONLY",
+      "source": "fixture-stateful (rechazo sintético documentado en el backend)",
+      "expectedHttp": [400],
+      "expectedBusinessCodes": [],
+      "requiredAssertions": ["NEG.REG.HTTP", "NEG.REG.NO_RECORD"],
+      "optionalAssertions": []
+    }
+  ]
+}

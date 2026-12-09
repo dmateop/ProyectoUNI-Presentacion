@@ -1,0 +1,93 @@
+[
+    {
+        "id": "0052",
+        "nombre_entidad": "BAVV",
+        "entidad": "api-mb-spi-bavv",
+        "client_id": "4d5e6f708192a3b4c5d6e7f8091a2b34",
+        "host": "apicapi-gateway-bc-sintetico.example.com"
+    },
+    {
+        "id": "0023",
+        "nombre_entidad": "BOCC",
+        "entidad": "api-mb-spi-bocc",
+        "client_id": "3c4d5e6f708192a3b4c5d6e7f8091a23",
+        "host": "apicapi-gateway-bc-sintetico.example.com"
+    },
+    {
+        "id": "0002",
+        "nombre_entidad": "BPOP",
+        "entidad": "api-mb-spi-bpop",
+        "client_id": "2b3c4d5e6f708192a1b2c3d4e5f60712",
+        "host": "apicapi-gateway-bc-sintetico.example.com"
+    },
+    {
+        "id": "0097",
+        "nombre_entidad": "DALE",
+        "entidad": "api-spi-dale",
+        "client_id": "5e6f708192a3b4c5d6e7f8091a2b3c45",
+        "host": "apicapi-gateway-bc-sintetico.example.com"
+    },
+    {
+        "id": "0001",
+        "nombre_entidad": "BBOG",
+        "entidad": "api-mb-spi-bbog",
+        "client_id": "1a2b3c4d5e6f70819a0b1c2d3e4f5061",
+        "host": "apicapi-gateway-bc-sintetico.example.com"
+    },
+    {
+        "id": "OA04",
+        "nombre_entidad": "GOU",
+        "entidad": "api-spi-gou",
+        "client_id": "6f708192a3b4c5d6e7f8091a2b3c4d56",
+        "host": "apicapi-gateway-external-sintetico.example.com",
+        "_comentario": "FIDUCIARIA SINTETICA 1"
+    },
+    {
+        "id": "BA01",
+        "nombre_entidad": "GOU",
+        "entidad": "api-spi-gou",
+        "client_id": "6f708192a3b4c5d6e7f8091a2b3c4d56",
+        "host": "apicapi-gateway-external-sintetico.example.com",
+        "_comentario": "PENSIONES SINTETICA 1"
+    },
+    {
+        "id": "OA01",
+        "nombre_entidad": "GOU",
+        "entidad": "api-spi-gou",
+        "client_id": "6f708192a3b4c5d6e7f8091a2b3c4d56",
+        "host": "apicapi-gateway-external-sintetico.example.com",
+        "_comentario": "TECH SINTETICA 1 S.A.S"
+    },
+    {
+        "id": "OA02",
+        "nombre_entidad": "GOU",
+        "entidad": "api-spi-gou",
+        "client_id": "6f708192a3b4c5d6e7f8091a2b3c4d56",
+        "host": "apicapi-gateway-external-sintetico.example.com",
+        "_comentario": "SOLUCIONES SINTETICA 2 S.A.S"
+    },
+    {
+        "id": "AA01",
+        "nombre_entidad": "GOU",
+        "entidad": "api-spi-gou",
+        "client_id": "6f708192a3b4c5d6e7f8091a2b3c4d56",
+        "host": "apicapi-gateway-external-sintetico.example.com",
+        "_comentario": "SEGUROS SINTETICA 1"
+    },
+    {
+        "id": "BA02",
+        "nombre_entidad": "GOU",
+        "entidad": "api-spi-gou",
+        "client_id": "6f708192a3b4c5d6e7f8091a2b3c4d56",
+        "host": "apicapi-gateway-external-sintetico.example.com",
+        "_comentario": "FIDUCIARIA SINTETICA 2"
+    },
+    {
+        "id": "OA05",
+        "nombre_entidad": "GOU",
+        "entidad": "api-spi-gou",
+        "client_id": "6f708192a3b4c5d6e7f8091a2b3c4d56",
+        "host": "apicapi-gateway-external-sintetico.example.com",
+        "_comentario": "RED SINTETICA 5 SAS"
+    }
+]

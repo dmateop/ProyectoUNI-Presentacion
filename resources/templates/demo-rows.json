@@ -1,0 +1,32 @@
+[
+  {
+    "id": "demo-001",
+    "companyId": "0001",
+    "commerceName": "Comercio Sintetico Uno",
+    "documentNumber": "900000001",
+    "commerceBankId": "0001",
+    "partnerBankId": "0002",
+    "camera": "ENT",
+    "commerceRef": "commerce-demo-001",
+    "branchName": "Sucursal Sintetica Uno",
+    "branchRef": "branch-demo-001",
+    "qrRef": "qr-demo-001",
+    "requestId": "",
+    "requestDate": ""
+  },
+  {
+    "id": "demo-002",
+    "companyId": "0097",
+    "commerceName": "Comercio Sintetico Dos",
+    "documentNumber": "900000002",
+    "commerceBankId": "0023",
+    "partnerBankId": "0052",
+    "camera": "GOU",
+    "commerceRef": "commerce-demo-002",
+    "branchName": "Sucursal Sintetica Dos",
+    "branchRef": "branch-demo-002",
+    "qrRef": "qr-demo-002",
+    "requestId": "",
+    "requestDate": ""
+  }
+]

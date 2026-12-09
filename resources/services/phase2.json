@@ -1,0 +1,548 @@
+{
+  "schemaVersion": 2,
+  "commonFields": [
+    {
+      "field": "companyId",
+      "label": "Entidad de origen",
+      "apiField": "X-CompanyId",
+      "location": "header",
+      "dataType": "string",
+      "editor": "select",
+      "required": true,
+      "editable": true,
+      "catalog": "BANKS",
+      "optionSource": {
+        "file": "entidades_sinteticas.json",
+        "valueField": "fiid",
+        "labelFields": ["fiid", "nombre", "nit"]
+      },
+      "allowCustomValue": false,
+      "source": "manual",
+      "sensitivity": "internal",
+      "description": "Entidad origen. Cinco códigos; no equivale al banco del comercio.",
+      "provenance": {
+        "documentVersion": "4.17",
+        "sheet": "Operación1_Request",
+        "row": 17
+      },
+      "reviewStatus": "NEEDS_REVIEW",
+      "group": "Headers"
+    },
+    {
+      "field": "requestId",
+      "label": "ID de solicitud DEMO",
+      "apiField": "X-Request-ID",
+      "location": "header",
+      "dataType": "string",
+      "editor": "text",
+      "required": true,
+      "editable": false,
+      "source": "generated",
+      "description": "UUID nuevo por invocación sintética. Header efectivo pendiente.",
+      "provenance": { "documentVersion": "synthetic-v2", "sheet": "fixture" },
+      "reviewStatus": "NEEDS_REVIEW",
+      "group": "Headers"
+    },
+    {
+      "field": "nit",
+      "label": "NIT de entidad",
+      "apiField": "nit",
+      "location": "none",
+      "dataType": "string",
+      "editor": "text",
+      "required": false,
+      "editable": true,
+      "optionSource": {
+        "file": "entidades_sinteticas.json",
+        "valueField": "nit",
+        "labelFields": ["nit", "nombre", "fiid"]
+      },
+      "allowCustomValue": false,
+      "source": "manual",
+      "description": "Selector sintético para resolver la entidad local. Conserva el valor como texto.",
+      "group": "Resolución local",
+      "order": -20
+    },
+    {
+      "field": "clientRecordId",
+      "label": "ID de configuración cliente",
+      "apiField": "clientRecordId",
+      "location": "none",
+      "dataType": "string",
+      "editor": "text",
+      "required": false,
+      "editable": true,
+      "optionSource": {
+        "file": "client_id_sintetico.json",
+        "valueField": "id",
+        "labelFields": ["id", "nombre_entidad"],
+        "dependsOn": {
+          "field": "nit",
+          "relation": "entityFiid"
+        }
+      },
+      "allowCustomValue": false,
+      "source": "manual",
+      "description": "Selector exacto de client_id_sintetico.json; no es el client_id secreto.",
+      "group": "Resolución local",
+      "order": -19
+    }
+  ],
+  "services": [
+    {
+      "id": "registerCommerce",
+      "label": "Registro de comercio · subconjunto DEMO",
+      "operation": "registerCommerce",
+      "dependencies": [],
+      "schemaVersion": 2,
+      "demoOnly": true,
+      "method": "POST",
+      "path": "/registerCommerce",
+      "fields": [
+        {
+          "field": "camera",
+          "label": "Cámara DEMO",
+          "apiField": "Commerce.Camera",
+          "location": "body",
+          "dataType": "string",
+          "editor": "select",
+          "required": true,
+          "editable": true,
+          "catalog": "CAMERAS",
+          "allowedValues": ["ENT", "GOU", "GOUENT"],
+          "source": "manual",
+          "description": "Disponibilidad documental; no autorización real.",
+          "group": "Comercio"
+        },
+        {
+          "field": "commerceName",
+          "label": "Nombre sintético",
+          "apiField": "Commerce.Name",
+          "location": "body",
+          "dataType": "string",
+          "editor": "text",
+          "required": true,
+          "editable": true,
+          "source": "manual",
+          "description": "Ruta exclusivamente sintética. NameCommerce y NameEnterprise pendientes de conciliación.",
+          "negativeMutations": ["OMIT_FIELD"],
+          "group": "Comercio"
+        },
+        {
+          "field": "commerceBankId",
+          "label": "Banco del comercio (DEMO)",
+          "apiField": "Commerce.BankId",
+          "location": "body",
+          "dataType": "string",
+          "editor": "text",
+          "required": false,
+          "editable": true,
+          "source": "manual",
+          "description": "Semántica y codificación gateway pendientes; no comparte catálogo BANKS.",
+          "group": "Bancos"
+        },
+        {
+          "field": "partner",
+          "label": "Incluir Partner sintético",
+          "apiField": "Demo.IncludePartner",
+          "location": "body",
+          "dataType": "boolean",
+          "editor": "checkbox",
+          "required": false,
+          "editable": true,
+          "source": "manual",
+          "defaultValue": false,
+          "description": "Control de presencia exclusivo de la fixture.",
+          "group": "Partner"
+        },
+        {
+          "field": "partnerBankId",
+          "label": "Banco del Partner (DEMO)",
+          "apiField": "Partner.BankInfo.BankId",
+          "location": "body",
+          "dataType": "string",
+          "editor": "text",
+          "required": false,
+          "editable": true,
+          "source": "manual",
+          "requiredWhen": { "op": "equals", "field": "partner", "value": true },
+          "applicableWhen": {
+            "op": "equals",
+            "field": "partner",
+            "value": true
+          },
+          "description": "Hijo requerido solo cuando aplica Partner; codificación real pendiente.",
+          "group": "Partner"
+        }
+      ],
+      "responses": [
+        {
+          "field": "merchantId",
+          "path": "MerchantID",
+          "dataType": "string",
+          "reviewStatus": "VERIFIED",
+          "provenance": {
+            "documentVersion": "synthetic-v3",
+            "sheet": "fixture-stateful"
+          }
+        },
+        {
+          "field": "enrollmentId",
+          "path": "EnrollmentId",
+          "dataType": "string",
+          "reviewStatus": "VERIFIED",
+          "provenance": {
+            "documentVersion": "synthetic-v3",
+            "sheet": "fixture-stateful"
+          }
+        }
+      ]
+    },
+    {
+      "id": "registerBranch",
+      "label": "Registro de sucursal · subconjunto DEMO",
+      "operation": "registerBranch",
+      "dependencies": [],
+      "schemaVersion": 2,
+      "demoOnly": true,
+      "method": "POST",
+      "path": "/registerBranch",
+      "fields": [
+        {
+          "field": "camera",
+          "label": "Cámara DEMO",
+          "apiField": "Branch.Camera",
+          "location": "body",
+          "dataType": "string",
+          "editor": "select",
+          "required": true,
+          "editable": true,
+          "catalog": "CAMERAS",
+          "allowedValues": ["ENT", "GOU"],
+          "source": "manual",
+          "description": "Cámaras documentadas.",
+          "group": "Sucursal"
+        },
+        {
+          "field": "merchantId",
+          "label": "Merchant ID existente de prueba",
+          "apiField": "X-KeyAcctId",
+          "location": "header",
+          "dataType": "string",
+          "editor": "text",
+          "required": false,
+          "editable": true,
+          "source": "manual",
+          "requiredWhen": { "op": "equals", "field": "camera", "value": "GOU" },
+          "description": "Requerido para GOU en core. Binding gateway solo sintético.",
+          "provenance": {
+            "documentVersion": "4.17",
+            "sheet": "Operación5_Request",
+            "row": 14
+          },
+          "reviewStatus": "NEEDS_REVIEW",
+          "group": "Headers"
+        },
+        {
+          "field": "branchName",
+          "label": "Sucursal sintética",
+          "apiField": "Branch.Name",
+          "location": "body",
+          "dataType": "string",
+          "editor": "text",
+          "required": true,
+          "editable": true,
+          "source": "manual",
+          "description": "Subconjunto sintético, no contrato completo.",
+          "group": "Sucursal"
+        }
+      ],
+      "responses": [
+        {
+          "field": "branchMerchantId",
+          "path": "MerchantID",
+          "dataType": "string",
+          "reviewStatus": "VERIFIED",
+          "provenance": {
+            "documentVersion": "synthetic-v3",
+            "sheet": "fixture-stateful"
+          }
+        },
+        {
+          "field": "branchEnrollmentId",
+          "path": "EnrollmentId",
+          "dataType": "string",
+          "reviewStatus": "VERIFIED",
+          "provenance": {
+            "documentVersion": "synthetic-v3",
+            "sheet": "fixture-stateful"
+          }
+        }
+      ]
+    },
+    {
+      "id": "verificationCommerce",
+      "label": "Verificar llaves existentes · DEMO",
+      "operation": "verificationCommerce",
+      "dependencies": [],
+      "schemaVersion": 2,
+      "demoOnly": true,
+      "method": "GET",
+      "path": "/verificationCommerce",
+      "fields": [
+        {
+          "field": "merchantId",
+          "label": "Merchant ID existente de prueba",
+          "apiField": "merchantId",
+          "location": "query",
+          "dataType": "string",
+          "editor": "text",
+          "required": true,
+          "editable": true,
+          "source": "manual",
+          "description": "Binding de consulta sintético. No crea llaves.",
+          "group": "Consulta"
+        }
+      ],
+      "responses": [
+        {
+          "field": "merchantId",
+          "path": "MerchantId",
+          "dataType": "string",
+          "reviewStatus": "VERIFIED",
+          "provenance": {
+            "documentVersion": "synthetic-v3",
+            "sheet": "fixture-stateful"
+          }
+        },
+        {
+          "field": "keys",
+          "path": "KeyInfo",
+          "dataType": "array",
+          "reviewStatus": "VERIFIED",
+          "provenance": {
+            "documentVersion": "synthetic-v3",
+            "sheet": "fixture-stateful"
+          }
+        }
+      ]
+    },
+    {
+      "id": "registerQR",
+      "label": "Registro QR · subconjunto DEMO",
+      "operation": "registerQR",
+      "dependencies": [],
+      "schemaVersion": 2,
+      "demoOnly": true,
+      "method": "POST",
+      "path": "/registerQR",
+      "fields": [
+        {
+          "field": "camera",
+          "label": "Cámara DEMO",
+          "apiField": "Demo.Camera",
+          "location": "body",
+          "dataType": "string",
+          "editor": "select",
+          "required": true,
+          "editable": true,
+          "catalog": "CAMERAS",
+          "allowedValues": ["ENT", "GOU"],
+          "source": "manual",
+          "description": "Selector sintético; ubicación real pendiente.",
+          "group": "QR"
+        },
+        {
+          "field": "partyType",
+          "label": "Tipo de actor",
+          "apiField": "PartyType",
+          "location": "body",
+          "dataType": "string",
+          "editor": "select",
+          "required": true,
+          "editable": true,
+          "catalog": "PARTY_TYPES",
+          "source": "manual",
+          "description": "Actor sintético; conciliación gateway pendiente.",
+          "group": "QR"
+        },
+        {
+          "field": "merchantId",
+          "label": "Merchant ID existente de prueba",
+          "apiField": "X-KeyAcctId",
+          "location": "header",
+          "dataType": "string",
+          "editor": "text",
+          "required": true,
+          "editable": true,
+          "source": "manual",
+          "applicableWhen": {
+            "op": "equals",
+            "field": "partyType",
+            "value": "COMMERCE"
+          },
+          "description": "Aplica a COMMERCE.",
+          "group": "Headers"
+        },
+        {
+          "field": "keyId",
+          "label": "Llave verificada (ID)",
+          "apiField": "Demo.KeyId",
+          "location": "body",
+          "dataType": "string",
+          "editor": "text",
+          "required": true,
+          "editable": true,
+          "source": "manual",
+          "reviewStatus": "NEEDS_REVIEW",
+          "description": "Identificador de llave ya verificada del mismo comercio. Binding sintético; ubicación en gateway pendiente. No registra llaves.",
+          "group": "QR"
+        },
+        {
+          "field": "customerType",
+          "label": "Tipo de identificación sintético",
+          "apiField": "X-CustIdentType",
+          "location": "header",
+          "dataType": "string",
+          "editor": "text",
+          "required": true,
+          "editable": true,
+          "source": "manual",
+          "applicableWhen": {
+            "op": "equals",
+            "field": "partyType",
+            "value": "PERSON"
+          },
+          "description": "Catálogo del header pendiente; no reutiliza documentos de registro.",
+          "group": "Headers"
+        },
+        {
+          "field": "customerId",
+          "label": "Identificación sintética",
+          "apiField": "X-CustIdentNum",
+          "location": "header",
+          "dataType": "string",
+          "editor": "text",
+          "required": true,
+          "editable": true,
+          "source": "manual",
+          "applicableWhen": {
+            "op": "equals",
+            "field": "partyType",
+            "value": "PERSON"
+          },
+          "sensitivity": "sensitive",
+          "description": "Identificador ficticio; excluido de previews.",
+          "group": "Headers"
+        },
+        {
+          "field": "qrType",
+          "label": "Tipo QR",
+          "apiField": "QRCodeInfo.Type",
+          "location": "body",
+          "dataType": "string",
+          "editor": "select",
+          "required": true,
+          "editable": true,
+          "catalog": "QR_TYPES",
+          "source": "manual",
+          "description": "Binding sintético.",
+          "group": "QR"
+        },
+        {
+          "field": "amount",
+          "label": "Monto string DEMO",
+          "apiField": "QRCodeInfo.Amount",
+          "location": "body",
+          "dataType": "decimal",
+          "editor": "text",
+          "required": true,
+          "editable": true,
+          "source": "manual",
+          "constraintsWhen": [
+            {
+              "when": {
+                "op": "all",
+                "rules": [
+                  { "op": "equals", "field": "camera", "value": "GOU" },
+                  { "op": "equals", "field": "qrType", "value": "DYNAMIC" }
+                ]
+              },
+              "constraints": { "format": "positiveAmount" }
+            }
+          ],
+          "description": "Decimal string sin conversión flotante. DYNAMIC GOU positivo; regla solo sintética.",
+          "group": "QR"
+        }
+      ],
+      "responses": [
+        {
+          "field": "securityCode",
+          "path": "securityCode",
+          "dataType": "string",
+          "reviewStatus": "VERIFIED",
+          "provenance": {
+            "documentVersion": "synthetic-v2",
+            "sheet": "fixture"
+          }
+        }
+      ]
+    },
+    {
+      "id": "queryQR",
+      "label": "Consulta QR · subconjunto DEMO",
+      "operation": "queryQR",
+      "dependencies": [],
+      "schemaVersion": 2,
+      "demoOnly": true,
+      "method": "POST",
+      "path": "/queryQR",
+      "fields": [
+        {
+          "field": "securityCode",
+          "label": "securityCode sintético existente",
+          "apiField": "QRCodeId",
+          "location": "body",
+          "dataType": "string",
+          "editor": "text",
+          "required": true,
+          "editable": true,
+          "source": "manual",
+          "description": "Correspondencia aprobada solo en fixture, pendiente en gateway.",
+          "provenance": {
+            "documentVersion": "4.17",
+            "sheet": "Operación12_Request",
+            "row": 23
+          },
+          "reviewStatus": "NEEDS_REVIEW",
+          "group": "Consulta"
+        }
+      ]
+    },
+    {
+      "id": "queryCommerceByMerchant",
+      "label": "Consulta por Merchant ID · DEMO",
+      "operation": "queryCommerceByMerchant",
+      "dependencies": [],
+      "schemaVersion": 2,
+      "demoOnly": true,
+      "method": "GET",
+      "path": "/queryCommerceByMerchant",
+      "fields": [
+        {
+          "field": "merchantId",
+          "label": "Merchant ID existente de prueba",
+          "apiField": "merchantId",
+          "location": "query",
+          "dataType": "string",
+          "editor": "text",
+          "required": true,
+          "editable": true,
+          "source": "manual",
+          "description": "Binding sintético; solo ENT documentado, regla gateway pendiente.",
+          "group": "Consulta"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+[
+  {
+    "id": "registerCommerce",
+    "label": "Registro de comercio",
+    "operation": "registerCommerce",
+    "dependencies": [],
+    "fields": [
+      {
+        "field": "companyId",
+        "label": "X-CompanyId",
+        "apiField": "X-CompanyId",
+        "location": "header",
+        "dataType": "string",
+        "editor": "select",
+        "required": true,
+        "editable": true,
+        "catalog": "banks",
+        "defaultValue": "0001",
+        "source": "manual",
+        "description": "Identificador de compañía; conserva ceros a la izquierda."
+      },
+      {
+        "field": "commerceName",
+        "label": "Nombre ficticio",
+        "apiField": "Commerce.Name",
+        "location": "body",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": true,
+        "source": "manual",
+        "description": "Dato sintético de demostración."
+      },
+      {
+        "field": "documentNumber",
+        "label": "Documento ficticio",
+        "apiField": "Commerce.DocumentNumber",
+        "location": "body",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": true,
+        "source": "manual",
+        "description": "Identificador sintético, no corresponde a una persona real."
+      },
+      {
+        "field": "commerceBankId",
+        "label": "Commerce.BankId",
+        "apiField": "Commerce.BankId",
+        "location": "body",
+        "dataType": "string",
+        "editor": "select",
+        "required": true,
+        "editable": true,
+        "catalog": "banks",
+        "defaultValue": "0001",
+        "source": "manual",
+        "description": "Banco del comercio; distinto de X-CompanyId."
+      },
+      {
+        "field": "partnerBankId",
+        "label": "Partner.BankInfo.BankId",
+        "apiField": "Partner.BankInfo.BankId",
+        "location": "body",
+        "dataType": "string",
+        "editor": "select",
+        "required": true,
+        "editable": true,
+        "catalog": "banks",
+        "defaultValue": "0002",
+        "source": "manual",
+        "description": "Banco del partner; distinto de los otros identificadores bancarios."
+      },
+      {
+        "field": "camera",
+        "label": "Cámara",
+        "apiField": "Commerce.Camera",
+        "location": "body",
+        "dataType": "string",
+        "editor": "select",
+        "required": true,
+        "editable": true,
+        "catalog": "cameras",
+        "defaultValue": "ENT",
+        "source": "manual",
+        "description": "Selección restringida por operación."
+      },
+      {
+        "field": "merchantId",
+        "label": "Merchant ID",
+        "apiField": "Commerce.MerchantId",
+        "location": "body",
+        "dataType": "string",
+        "editor": "text",
+        "required": false,
+        "editable": false,
+        "source": "dependent",
+        "description": "Se obtiene del contexto al ejecutar; no se captura manualmente."
+      },
+      {
+        "field": "requestId",
+        "label": "X-Request-ID",
+        "apiField": "X-Request-ID",
+        "location": "header",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "generated",
+        "description": "Identificador generado por ejecución."
+      },
+      {
+        "field": "requestDate",
+        "label": "Fecha de solicitud",
+        "apiField": "Commerce.RequestDate",
+        "location": "body",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "generated",
+        "description": "Fecha generada por configuración."
+      }
+    ]
+  },
+  {
+    "id": "registerBranch",
+    "label": "Registro de sucursal",
+    "operation": "registerBranch",
+    "dependencies": ["registerCommerce"],
+    "fields": [
+      {
+        "field": "commerceRef",
+        "label": "Referencia comercio",
+        "apiField": "Commerce.Reference",
+        "location": "body",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "dependent",
+        "description": "Referencia local al comercio de la fila."
+      },
+      {
+        "field": "branchName",
+        "label": "Nombre ficticio",
+        "apiField": "Branch.Name",
+        "location": "body",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": true,
+        "source": "manual",
+        "description": "Nombre sintético."
+      },
+      {
+        "field": "camera",
+        "label": "Cámara",
+        "apiField": "Branch.Camera",
+        "location": "body",
+        "dataType": "string",
+        "editor": "select",
+        "required": true,
+        "editable": true,
+        "catalog": "cameras",
+        "defaultValue": "ENT",
+        "source": "manual",
+        "description": "Selección restringida por operación."
+      },
+      {
+        "field": "requestId",
+        "label": "X-Request-ID",
+        "apiField": "X-Request-ID",
+        "location": "header",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "generated",
+        "description": "Identificador generado por ejecución."
+      }
+    ]
+  },
+  {
+    "id": "verificationCommerce",
+    "label": "Verificación de comercio",
+    "operation": "verificationCommerce",
+    "dependencies": ["registerCommerce"],
+    "fields": [
+      {
+        "field": "commerceRef",
+        "label": "Referencia comercio",
+        "apiField": "Commerce.Reference",
+        "location": "body",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "dependent",
+        "description": "Referencia local al comercio de la fila."
+      },
+      {
+        "field": "requestId",
+        "label": "X-Request-ID",
+        "apiField": "X-Request-ID",
+        "location": "header",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "generated",
+        "description": "Identificador generado por ejecución."
+      }
+    ]
+  },
+  {
+    "id": "registerQR",
+    "label": "Registro de QR",
+    "operation": "registerQR",
+    "dependencies": ["registerCommerce", "registerBranch"],
+    "fields": [
+      {
+        "field": "branchRef",
+        "label": "Referencia sucursal",
+        "apiField": "Branch.Reference",
+        "location": "body",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "dependent",
+        "description": "Referencia local a la sucursal de la fila."
+      },
+      {
+        "field": "qrRef",
+        "label": "Referencia QR",
+        "apiField": "QR.Reference",
+        "location": "body",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "dependent",
+        "description": "Referencia local y estable de QR."
+      },
+      {
+        "field": "requestId",
+        "label": "X-Request-ID",
+        "apiField": "X-Request-ID",
+        "location": "header",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "generated",
+        "description": "Identificador generado por ejecución."
+      }
+    ]
+  },
+  {
+    "id": "queryQR",
+    "label": "Consulta de QR",
+    "operation": "queryQR",
+    "dependencies": ["registerQR"],
+    "fields": [
+      {
+        "field": "qrRef",
+        "label": "Referencia QR",
+        "apiField": "QR.Reference",
+        "location": "path",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "dependent",
+        "description": "Referencia local y estable de QR."
+      },
+      {
+        "field": "requestId",
+        "label": "X-Request-ID",
+        "apiField": "X-Request-ID",
+        "location": "header",
+        "dataType": "string",
+        "editor": "text",
+        "required": true,
+        "editable": false,
+        "source": "generated",
+        "description": "Identificador generado por ejecución."
+      }
+    ]
+  }
+]
